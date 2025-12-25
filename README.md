@@ -9,6 +9,50 @@ YouTube: https://youtu.be/_LWvF2l5FGI?si=GuvZ69yCV8ruDQrd
 
 
 
+## How It Works
+
+### Example Query Flow
+
+**User asks:** "Show all agents using Gujarati"
+
+```
+┌─────────────────────┐
+│  User: "Show all    │
+│  agents using       │
+│  Gujarati"          │
+└──────────┬──────────┘
+           ↓
+┌─────────────────────┐
+│  app.py             │  ← Streamlit UI receives input
+└──────────┬──────────┘
+           ↓
+┌─────────────────────┐
+│  vanna_handler.py   │  ← Vanna AI + Ollama LLM
+│  generate_sql()     │     converts NL → SQL
+└──────────┬──────────┘
+           ↓
+   SQL: SELECT * FROM agents WHERE language = 'gu'
+           ↓
+┌─────────────────────┐
+│  database.py        │  ← Executes SQL on Supabase
+│  execute_query()    │
+└──────────┬──────────┘
+           ↓
+┌─────────────────────┐
+│  Results displayed  │  ← DataFrame shown in UI
+└─────────────────────┘
+```
+
+### Key Steps
+
+1. **User Input** - Question entered in Streamlit UI
+2. **SQL Generation** - Vanna AI sends question to Ollama (sqlcoder:7b)
+3. **Training Match** - Model uses training data to map "Gujarati" → `language = 'gu'`
+4. **SQL Execution** - Query runs on Supabase PostgreSQL
+5. **Results Display** - Data shown as interactive table
+
+
+
 ## Features
 
 - 🤖 Convert natural language questions to SQL queries
