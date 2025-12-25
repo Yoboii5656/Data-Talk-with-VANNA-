@@ -1,0 +1,20 @@
+# Environment
+.env
+venv/
+__pycache__/
+
+# ChromaDB
+chroma.sqlite3
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.log
+*.tmp

@@ -1,0 +1,7 @@
+streamlit
+pandas
+psycopg2-binary
+python-dotenv
+vanna==0.5.5
+chromadb
+ollama
