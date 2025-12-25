@@ -2,6 +2,13 @@
 
 Natural Language to SQL Query Application using Vanna AI with Ollama.
 
+🎥 Demo Video
+
+👉 Watch the full demo here:
+YouTube: https://youtu.be/_LWvF2l5FGI?si=GuvZ69yCV8ruDQrd
+
+
+
 ## Features
 
 - 🤖 Convert natural language questions to SQL queries
